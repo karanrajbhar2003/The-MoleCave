@@ -4,8 +4,9 @@ import os
 import json
 
 # Import the new function from the local module
-from .normalize_compound import get_compound_data
+from normalize_compound import get_compound_data
 
+# Creates the main Flask application.
 app = Flask(__name__)
 # A secret key is needed for flashing messages
 app.secret_key = 'a_random_secret_key'
@@ -13,11 +14,13 @@ app.secret_key = 'a_random_secret_key'
 # --- Database Configuration ---
 # Get the absolute path for the database file
 DATABASE_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'database.db')
+# Find my database file (database.db) which is located one level above this app.py file.
+
 
 def get_db_connection():
     try:
         conn = sqlite3.connect(DATABASE_PATH)
-        # This allows accessing columns by name
+        # This makes database rows behave like dictionaries → so you can do row['name'] instead of row[0].
         conn.row_factory = sqlite3.Row
         return conn
     except sqlite3.Error as e:
@@ -26,7 +29,7 @@ def get_db_connection():
 
 # --- Routes ---
 
-@app.route('/')
+@app.route('/')  # when someone visits the home page (http://localhost:5000/), run the function index()
 def index():
     
     conn = get_db_connection()
@@ -35,7 +38,7 @@ def index():
 
     count = 0
     try:
-        cursor = conn.cursor()
+        cursor = conn.cursor()  # Create a cursor object to execute SQL queries
         cursor.execute("SELECT COUNT(*) FROM compounds")
         # fetchone() for sqlite returns a tuple, access by index
         result = cursor.fetchone()
@@ -56,8 +59,8 @@ def upload():
         identifier = request.form.get('identifier', '').strip()
 
         if not identifier:
-            flash("Compound identifier is required.", "warning")
-            return render_template('upload.html')
+            flash("Compound identifier is required.", "warning") # Ensure identifier is not empty
+            return render_template('upload.html')  # Reload tghe page
 
         # Process the identifier (this now handles names, SMILES, etc.)
         try:
@@ -66,7 +69,11 @@ def upload():
             flash(f"Error processing compound data: {e}", "danger")
             print(f"DEBUG: Exception in get_compound_data: {e}")
             return render_template('upload.html')
-
+        
+        
+        # Series of checks to ensure we have the necessary data
+        
+        
         if 'error' in data and not data.get('smiles_raw'):
             if data.get('sources'):
                 flash(f"Could not fully process compound: {data['error']}. However, external links were found and saved.", "info")
@@ -165,6 +172,7 @@ def upload():
 
     return render_template('upload.html')
 
+# /search → HTML page showing results to the user.
 @app.route('/search')
 def search():
     conn = get_db_connection()
@@ -185,6 +193,8 @@ def search():
 
     return render_template('search.html', compounds=compounds)
 
+
+# /search_api → Returns results as JSON (for code/programs).
 @app.route('/search_api')
 def search_api():
     query = request.args.get('query', '').strip()
@@ -246,7 +256,7 @@ def compound_details(compound_id):
 
         if compound_dict['metadata']:
             try:
-                sources = json.loads(compound_dict['metadata'])
+                sources = json.loads(compound_dict['metadata'])  #So now, sources contains a nice structured list of external references.
                 print(f"DEBUG: Successfully parsed metadata for compound {compound_id}.")
             except json.JSONDecodeError as e:
                 flash("Error parsing metadata for compound.", "warning")

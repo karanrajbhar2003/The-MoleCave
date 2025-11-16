@@ -14,25 +14,7 @@ SCHEMA_PATH = os.path.join(BASE_DIR, 'schema.sql')
 ANTIBIOTICS_TO_ADD = [
     "Penicillin G", "Amoxicillin", "Tetracycline", "Ciprofloxacin",
     "Azithromycin", "Doxycycline", "Metronidazole", "Clindamycin",
-    "Vancomycin", "Streptomycin", "Erythromycin", "Cephalexin",
-    "Sulfamethoxazole", "Trimethoprim", "Levofloxacin", "Gentamicin",
-    "Ampicillin", "Chloramphenicol", "Rifampicin", "Isoniazid",
-    "Cefazolin", "Cefoxitin", "Cefuroxime", "Cefotaxime", "Ceftriaxone",
-    "Cefepime", "Ceftaroline", "Imipenem", "Meropenem", "Ertapenem",
-    "Doripenem", "Aztreonam", "Polymyxin B", "Colistin", "Bacitracin",
-    "Neomycin", "Kanamycin", "Tobramycin", "Amikacin", "Netilmicin",
-    "Spectinomycin", "Linezolid", "Tedizolid", "Daptomycin", "Fidaxomicin",
-    "Rifaximin", "Telavancin", "Dalbavancin", "Oritavancin", "Fosfomycin",
-    "Nitrofurantoin", "Methenamine", "Phenazopyridine", "Mupirocin", "Retapamulin",
-    "Fusidic acid", "Gramicidin", "Tyrocidine", "Valinomycin", "Nisin",
-    "Polymyxin E", "Capreomycin", "Cycloserine", "Ethambutol", "Pyrazinamide",
-    "Dapsone", "Clofazimine", "Bedaquiline", "Delamanid", "Pretomanid",
-    "Thiacetazone", "Ethionamide", "Prothionamide", "Para-aminosalicylic acid",
-    "Viomycin", "Kanamycin A", "Amikacin", "Arbekacin", "Dibekacin",
-    "Sisomicin", "Isepamicin", "Plazomicin", "Apramycin", "Hygromycin B",
-    "Puromycin", "Streptothricin", "Bleomycin", "Actinomycin D", "Mithramycin",
-    "Doxorubicin", "Daunorubicin", "Epirubicin", "Idarubicin", "Mitoxantrone",
-    "Bleomycin A2", "Bleomycin B2", "Plicamycin", "Valrubicin", "Zorubicin"
+    "Vancomycin"
 ]
 
 def get_db_connection():

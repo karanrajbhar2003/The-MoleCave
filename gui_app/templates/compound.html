@@ -83,30 +83,4 @@
         </div>
     </div>
 </div>
-
-<!-- Add Clipboard.js from a CDN -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.8/clipboard.min.js"></script>
-<script>
-    document.addEventListener('DOMContentLoaded', function() {
-        var clipboard = new ClipboardJS('.copy-btn');
-
-        clipboard.on('success', function(e) {
-            // Provide user feedback, e.g., change button text or show a tooltip
-            var originalText = e.trigger.innerHTML;
-            e.trigger.innerHTML = 'Copied!';
-            setTimeout(function() {
-                e.trigger.innerHTML = originalText;
-            }, 2000); // Reset text after 2 seconds
-
-            e.clearSelection();
-        });
-
-        clipboard.on('error', function(e) {
-            // Optional: handle errors
-            console.error('Action:', e.action);
-            console.error('Trigger:', e.trigger);
-            alert('Failed to copy text!');
-        });
-    });
-</script>
 {% endblock %}
